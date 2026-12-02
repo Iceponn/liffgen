@@ -727,13 +727,30 @@ function copyShareLink() {
     textArea.remove();
 }
 
+//function getQueryParams() {
+ //   const params = new URLSearchParams(window.location.search);
+	
+ //   if (params.has('referral')) {
+//	return \`referral=\${params.get('referral')}\`; 
+//	}
+	
+ //   const liffState = params.get('liff.state');
+ //   if (liffState) {
+  //      const decodedState = decodeURIComponent(liffState);
+  //      const innerParams = new URLSearchParams(decodedState);
+ //       const referral = innerParams.get('referral');
+  //      if (referral) { return \`referral=\${referral}\`; }
+ //   }
+ //   return "";
+//}
+
 function getQueryParams() {
   // 1. ดักแปลง + เป็น %2B ใน URL ดิบก่อน
   const rawSearch = window.location.search.replace(/\+/g, '%2B');
   const params = new URLSearchParams(rawSearch);
   
   if (params.has('referral')) {
-    return `referral=${encodeURIComponent(params.get('referral'))}`;
+    return \`referral=\${encodeURIComponent(params.get('referral'))}\`;
   }
   
   const liffState = params.get('liff.state');
@@ -744,7 +761,7 @@ function getQueryParams() {
     
     const referral = innerParams.get('referral');
     if (referral) {
-      return `referral=${encodeURIComponent(referral)}`;
+      return \`referral=\${encodeURIComponent(referral)}\`;
     }
   }
   
