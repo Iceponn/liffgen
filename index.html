@@ -756,7 +756,7 @@ function getQueryParams() {
   const liffState = params.get('liff.state');
   if (liffState) {
     // 2. ทำแบบเดียวกันกับ liff.state หลังจาก decode แล้ว
-    const rawDecodedState = decodeURIComponent(liffState).replace(/\+/g, '%2B');
+    const rawDecodedState = decodeURIComponent(liffState).replace(/\\+/g, '%2B');
     const innerParams = new URLSearchParams(rawDecodedState);
     
     const referral = innerParams.get('referral');
